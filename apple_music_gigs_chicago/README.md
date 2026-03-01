@@ -5,6 +5,7 @@ Weekly cron-friendly script that checks your Apple Music library artists for upc
 ## Requirements
 
 - Python 3.13+
+- uv package manager
 - Apple Music API access (developer token + user token)
 - Bandsintown app ID
 - Telegram bot token + chat ID
@@ -14,10 +15,9 @@ Weekly cron-friendly script that checks your Apple Music library artists for upc
 1. Install dependencies
 
 ```bash
-python -m pip install -r <(python -m pip freeze)
+cd /home/geupelo/notis/apple_music_gigs_chicago
+uv sync
 ```
-
-Or use your preferred dependency manager with `pyproject.toml`.
 
 2. Create shared Telegram config (once per repo)
 
@@ -37,7 +37,7 @@ cp .env.example .env
 4. Run once to verify
 
 ```bash
-python src/apple_music_gigs.py
+uv run python src/apple_music_gigs.py
 ```
 
 ## Files
@@ -51,5 +51,5 @@ python src/apple_music_gigs.py
 Example weekly cron (Mondays at 9:15am Chicago time):
 
 ```cron
-15 9 * * 1 /usr/bin/env bash -lc 'cd /home/geupelo/notis/apple_music_gigs_chicago && /usr/bin/env python src/apple_music_gigs.py >> /home/geupelo/notis/apple_music_gigs_chicago/data/cron.log 2>&1'
+15 9 * * 1 /usr/bin/env bash -lc 'cd /home/geupelo/notis/apple_music_gigs_chicago && /home/geupelo/.local/bin/uv run python src/apple_music_gigs.py >> /home/geupelo/notis/apple_music_gigs_chicago/data/cron.log 2>&1'
 ```

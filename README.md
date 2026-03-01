@@ -1,5 +1,9 @@
 # Notis Monorepo
 
+## Package Manager
+
+All subprojects use `uv` for dependency management and lockfiles.
+
 ## Shared Telegram Config
 
 Telegram bot credentials are centralized at repo root:

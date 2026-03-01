@@ -13,6 +13,7 @@ Monitors Tennis on the Lake (Chicago) for available tennis class slots and sends
 ## Requirements
 
 - Python 3.10+
+- uv package manager
 - Playwright browser
 - Telegram bot credentials
 
@@ -21,9 +22,8 @@ Monitors Tennis on the Lake (Chicago) for available tennis class slots and sends
 1. **Install dependencies:**
    ```bash
    cd /home/geupelo/notis/tennis_on_the_lake_indoor
-   uv venv
-   uv pip install -r requirements.txt
-   playwright install chromium
+   uv sync
+   uv run playwright install chromium
    ```
 
 2. **Configure shared Telegram credentials (once per repo):**
@@ -47,8 +47,7 @@ Monitors Tennis on the Lake (Chicago) for available tennis class slots and sends
 
 ### Single Check
 ```bash
-source .venv/bin/activate
-python src/bot.py --check
+uv run python src/bot.py --check
 ```
 
 ### Quick Status (3.7+ vs 4.0-4.5+)
@@ -64,14 +63,12 @@ This prints a concise snapshot showing:
 
 ### Continuous Monitoring (hourly)
 ```bash
-source .venv/bin/activate
-python src/bot.py
+uv run python src/bot.py
 ```
 
 ### Custom Interval
 ```bash
-source .venv/bin/activate
-python src/bot.py --interval 2  # Check every 2 hours
+uv run python src/bot.py --interval 2  # Check every 2 hours
 ```
 
 ## Cron Setup
@@ -80,7 +77,7 @@ Add to crontab (`crontab -e`):
 
 ```bash
 # Run every hour
-0 * * * * cd /home/geupelo/notis/tennis_on_the_lake_indoor && source .venv/bin/activate && python src/bot.py --check >> /tmp/tennis_monitor.log 2>&1
+0 * * * * cd /home/geupelo/notis/tennis_on_the_lake_indoor && /home/geupelo/.local/bin/uv run python src/bot.py --check >> /tmp/tennis_monitor.log 2>&1
 ```
 
 Or use the runner script:
