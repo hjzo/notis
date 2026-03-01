@@ -1,0 +1,20 @@
+[tool.poetry]
+name = "tennis-on-the-lake-monitor"
+version = "0.1.0"
+description = "Monitor tennis class availability and send Telegram alerts"
+authors = ["Tennis Bot"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+playwright = "^1.40.0"
+python-telegram-bot = "^21.0"
+python-dotenv = "^1.0.0"
+beautifulsoup4 = "^4.12.0"
+pytz = "^2024.1"
+
+[tool.poetry.scripts]
+tennis-monitor = "src.bot:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
