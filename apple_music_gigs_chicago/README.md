@@ -19,7 +19,14 @@ python -m pip install -r <(python -m pip freeze)
 
 Or use your preferred dependency manager with `pyproject.toml`.
 
-2. Create `.env`
+2. Create shared Telegram config (once per repo)
+
+```bash
+cd /home/geupelo/notis
+cp .env.telegram.example .env.telegram
+```
+
+3. Create project `.env`
 
 Copy `.env.example` to `.env` and fill in the values.
 
@@ -27,7 +34,7 @@ Copy `.env.example` to `.env` and fill in the values.
 cp .env.example .env
 ```
 
-3. Run once to verify
+4. Run once to verify
 
 ```bash
 python src/apple_music_gigs.py

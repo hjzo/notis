@@ -46,11 +46,9 @@ uv sync
 ### 4. Create Environment Configuration
 
 ```bash
-# Copy the example environment file
-cp .env.example .env
-
-# Edit .env and add your Telegram bot credentials
-nano .env
+# Telegram credentials are shared at repo root
+cd /home/geupelo/notis
+cp .env.telegram.example .env.telegram
 ```
 
 ## Telegram Bot Setup
@@ -66,7 +64,7 @@ nano .env
    ```
    1234567890:ABCdefGHIjklMNOpqrSTUvwxYZ
    ```
-5. Copy this token - you'll need it for your `.env` file
+5. Copy this token - you'll need it for `/home/geupelo/notis/.env.telegram`
 
 ### Step 2: Get Your Chat ID
 
@@ -88,7 +86,7 @@ Alternatively, you can use the Telegram API directly:
 
 ### Step 3: Configure Your Bot
 
-Edit the `.env` file:
+Edit `/home/geupelo/notis/.env.telegram`:
 
 ```env
 TELEGRAM_BOT_TOKEN=1234567890:ABCdefGHIjklMNOpqrSTUvwxYZ
@@ -203,7 +201,7 @@ Found 3 drum-related post(s) in the last 7 days
 
 ### No Telegram Message Received
 
-1. Check your `.env` file has correct bot token and chat ID
+1. Check `/home/geupelo/notis/.env.telegram` has correct bot token and chat ID
 2. Ensure bot is still active (check with BotFather)
 3. Verify your Telegram account can receive messages from bots
 4. Check the log file: `cat /tmp/drumming_posts.log`
@@ -287,8 +285,7 @@ craigslist_drumming_posts/
 ├── pyproject.toml              # uv dependencies
 ├── src/
 │   └── drumming_posts.py       # Main script
-├── .env.example                # Example config
-├── .env                       # Your actual config (not in git)
+├── .env.example                # Optional project-specific config
 └── README.md                   # This file
 ```
 

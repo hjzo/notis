@@ -26,14 +26,19 @@ Monitors Tennis on the Lake (Chicago) for available tennis class slots and sends
    playwright install chromium
    ```
 
-2. **Configure Telegram:**
-   Edit `.env` and set:
+2. **Configure shared Telegram credentials (once per repo):**
+   ```bash
+   cd /home/geupelo/notis
+   cp .env.telegram.example .env.telegram
+   ```
+   Set:
    ```
    TELEGRAM_BOT_TOKEN=your_bot_token
    TELEGRAM_CHAT_ID=your_chat_id
    ```
 
-3. **Optional filters:**
+3. **Optional project filters:**
+   Edit `tennis_on_the_lake_indoor/.env`:
    ```
    TENNIS_MIN_SESSION_NUMBER=10
    ```
@@ -93,7 +98,8 @@ Or use the runner script:
 - `src/state.py` - Availability state tracking
 - `src/config.py` - Configuration management
 - `state.json` - Persistent state file (auto-created)
-- `.env` - Environment configuration
+- `.env` - Project-specific environment configuration
+- `../.env.telegram` - Shared Telegram bot configuration
 
 ## Current Monitored Classes
 

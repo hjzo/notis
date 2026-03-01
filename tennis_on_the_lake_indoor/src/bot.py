@@ -147,14 +147,22 @@ def main():
         default=1,
         help="Check interval in hours (default: 1)",
     )
-    parser.add_argument("--env", type=str, default=".env", help="Path to .env file")
+    parser.add_argument(
+        "--env",
+        type=str,
+        default=".env",
+        help="Path to project .env file (non-Telegram settings)",
+    )
 
     args = parser.parse_args()
 
     config = get_config(args.env)
 
     if not config.is_configured():
-        print("Error: Telegram credentials not configured in .env file")
+        print(
+            "Error: Telegram credentials not configured in "
+            "/home/geupelo/notis/.env.telegram"
+        )
         sys.exit(1)
 
     if args.check:

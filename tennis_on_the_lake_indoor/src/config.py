@@ -2,7 +2,7 @@
 
 import os
 from pathlib import Path
-from typing import List
+from typing import List, Union
 
 from dotenv import load_dotenv
 
@@ -10,11 +10,25 @@ from dotenv import load_dotenv
 class Config:
     """Configuration management for the tennis monitor bot."""
 
-    def __init__(self, env_path: str = ".env"):
-        if isinstance(env_path, Path):
-            env_path = str(env_path)
-        self._env_path = env_path
-        load_dotenv(self._env_path)
+    def __init__(self, env_path: Union[str, Path] = ".env"):
+        self._project_root = Path(__file__).resolve().parent.parent
+        self._repo_root = self._project_root.parent
+        self._shared_telegram_env = self._repo_root / ".env.telegram"
+        self._env_path = self._resolve_env_path(env_path)
+        self._load_env_files()
+
+    def _resolve_env_path(self, env_path: Union[str, Path]) -> Path:
+        env_path_obj = Path(env_path)
+        if env_path_obj.is_absolute():
+            return env_path_obj
+        return self._project_root / env_path_obj
+
+    def _load_env_files(self) -> None:
+        if self._shared_telegram_env.exists():
+            load_dotenv(self._shared_telegram_env)
+
+        if self._env_path.exists():
+            load_dotenv(self._env_path)
 
     @property
     def telegram_bot_token(self) -> str:

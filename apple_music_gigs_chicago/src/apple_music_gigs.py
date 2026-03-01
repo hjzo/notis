@@ -25,6 +25,10 @@ CHICAGO_LON = -87.6298
 SEARCH_RADIUS_MILES = 25
 MONTHS_AHEAD = 9
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SHARED_TELEGRAM_ENV_FILE = REPO_ROOT / ".env.telegram"
+PROJECT_ENV_FILE = PROJECT_ROOT / ".env"
 STATE_FILE = Path(__file__).resolve().parent.parent / "data" / "events.json"
 ICAL_FILE = Path(__file__).resolve().parent.parent / "data" / "events.ics"
 RUN_LOG_FILE = Path(__file__).resolve().parent.parent / "data" / "run_log.json"
@@ -64,8 +68,16 @@ class ConfigError(RuntimeError):
     pass
 
 
+def load_environment() -> None:
+    if SHARED_TELEGRAM_ENV_FILE.exists():
+        load_dotenv(SHARED_TELEGRAM_ENV_FILE)
+
+    if PROJECT_ENV_FILE.exists():
+        load_dotenv(PROJECT_ENV_FILE)
+
+
 def load_config() -> Tuple[AppleMusicConfig, BandsintownConfig, TelegramConfig]:
-    load_dotenv()
+    load_environment()
 
     team_id = os.getenv("APPLE_MUSIC_TEAM_ID")
     key_id = os.getenv("APPLE_MUSIC_KEY_ID")

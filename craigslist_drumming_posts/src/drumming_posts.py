@@ -4,6 +4,7 @@ import re
 import sys
 import time
 from datetime import datetime, timedelta
+from pathlib import Path
 from typing import List, Tuple, Optional
 
 import requests
@@ -16,6 +17,18 @@ import pytz
 CRAIGSLIST_URL = "https://chicago.craigslist.org/search/muc"
 CHICAGO_TZ = pytz.timezone("America/Chicago")
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SHARED_TELEGRAM_ENV_FILE = REPO_ROOT / ".env.telegram"
+PROJECT_ENV_FILE = PROJECT_ROOT / ".env"
+
+
+def load_environment() -> None:
+    if SHARED_TELEGRAM_ENV_FILE.exists():
+        load_dotenv(SHARED_TELEGRAM_ENV_FILE)
+
+    if PROJECT_ENV_FILE.exists():
+        load_dotenv(PROJECT_ENV_FILE)
 
 
 def fetch_with_retry(url: str, max_retries: int = 3) -> Optional[requests.Response]:
@@ -156,7 +169,10 @@ async def send_telegram_message(message: str) -> bool:
     chat_id = os.getenv("TELEGRAM_CHAT_ID")
 
     if not bot_token or not chat_id:
-        print("Error: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set in .env file")
+        print(
+            "Error: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set in "
+            "/home/geupelo/notis/.env.telegram"
+        )
         return False
 
     try:
@@ -175,8 +191,7 @@ async def main():
         f"Starting drumming posts script at {datetime.now(CHICAGO_TZ).strftime('%Y-%m-%d %H:%M:%S %Z')}"
     )
 
-    # Load environment variables
-    load_dotenv()
+    load_environment()
 
     # Fetch all posts from main page
     all_posts = fetch_craigslist_posts()
